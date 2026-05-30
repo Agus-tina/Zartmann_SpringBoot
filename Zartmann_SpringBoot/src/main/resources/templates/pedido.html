@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Restaurante — Nuevo Pedido</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0f2f5;
+            color: #333;
+            padding: 2rem;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1a3a5c;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            padding: 2rem;
+            max-width: 750px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .card h2 {
+            color: #2e6da4;
+            font-size: 1.1rem;
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e8f0fe;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 0.3rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.6rem 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2e6da4;
+        }
+
+        .checkboxes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 0.5rem 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+            accent-color: #2e6da4;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 0.8rem;
+            background: #1a3a5c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: background 0.2s;
+        }
+
+        .btn:hover { background: #2e6da4; }
+
+        /* Resultado */
+        .resultado {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .resultado h2 {
+            color: #1a3a5c;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .resultado-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-box {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            padding: 1.2rem 1.5rem;
+        }
+
+        .info-box h3 {
+            color: #2e6da4;
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid #e8f0fe;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            padding: 0.25rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .info-row:last-child { border-bottom: none; }
+
+        .info-row span:first-child {
+            color: #888;
+            font-weight: 600;
+        }
+
+        .info-row span:last-child { color: #222; }
+
+        .alimentos-lista {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .alimentos-lista h3 {
+            color: #2e6da4;
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid #e8f0fe;
+        }
+
+        .alimento-tag {
+            display: inline-block;
+            background: #e8f0fe;
+            color: #1a3a5c;
+            border-radius: 20px;
+            padding: 0.3rem 0.9rem;
+            font-size: 0.85rem;
+            margin: 0.2rem;
+            font-weight: 500;
+        }
+
+        .total-box {
+            background: #1a3a5c;
+            color: white;
+            border-radius: 10px;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🍽️ Sistema de Pedidos — Restaurante</h1>
+
+<!-- ═══════════════ FORMULARIO ═══════════════ -->
+<div class="card">
+    <h2>📋 Datos del Cliente</h2>
+    <form th:action="@{/pedido}" method="post">
+
+        <div class="grid-2">
+            <div>
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej: Ana" required />
+            </div>
+            <div>
+                <label for="apellido">Apellido</label>
+                <input type="text" id="apellido" name="apellido" placeholder="Ej: Gomez" required />
+            </div>
+            <div>
+                <label for="cedula">Cédula</label>
+                <input type="text" id="cedula" name="cedula" placeholder="Ej: 12345678" required />
+            </div>
+            <div>
+                <label for="telefono">Teléfono</label>
+                <input type="text" id="telefono" name="telefono" placeholder="Ej: 2614001122" required />
+            </div>
+            <div style="grid-column: span 2;">
+                <label for="correo">Correo electrónico</label>
+                <input type="email" id="correo" name="correo" placeholder="Ej: ana@email.com" required />
+            </div>
+        </div>
+
+        <!-- Mesero -->
+        <div style="margin-top: 1.5rem;">
+            <h2>👨‍🍳 Mesero</h2>
+            <label for="meseroId">Seleccioná un mesero</label>
+            <select id="meseroId" name="meseroId" required>
+                <option value="">-- Elegí un mesero --</option>
+                <option th:each="m : ${meseros}"
+                        th:value="${m.id}"
+                        th:text="${m.nombre + ' ' + m.apellido}">
+                </option>
+            </select>
+        </div>
+
+        <!-- Alimentos -->
+        <div style="margin-top: 1.5rem;">
+            <h2>🥗 Alimentos</h2>
+            <label>Seleccioná los alimentos del pedido</label>
+            <div class="checkboxes">
+                <div class="checkbox-item" th:each="a : ${alimentos}">
+                    <input type="checkbox"
+                           name="alimentoIds"
+                           th:value="${a.id}"
+                           th:id="'alimento-' + ${a.id}" />
+                    <label th:for="'alimento-' + ${a.id}"
+                           th:text="${a.nombre + ' — $' + #numbers.formatDecimal(a.precio, 1, 'COMMA', 0, 'POINT')}">
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn">✅ Confirmar Pedido</button>
+    </form>
+</div>
+
+<!-- ═══════════════ RESULTADO ═══════════════ -->
+<div class="resultado" th:if="${pedido != null}">
+
+    <h2>📄 Resumen del Pedido</h2>
+
+    <div class="resultado-grid">
+
+        <!-- Cliente -->
+        <div class="info-box">
+            <h3>👤 Cliente</h3>
+            <div class="info-row">
+                <span>Nombre</span>
+                <span th:text="${pedido.cliente.nombre + ' ' + pedido.cliente.apellido}"></span>
+            </div>
+            <div class="info-row">
+                <span>Cédula</span>
+                <span th:text="${pedido.cliente.cedula}"></span>
+            </div>
+            <div class="info-row">
+                <span>Teléfono</span>
+                <span th:text="${pedido.cliente.telefono}"></span>
+            </div>
+            <div class="info-row">
+                <span>Correo</span>
+                <span th:text="${pedido.cliente.correo}"></span>
+            </div>
+        </div>
+
+        <!-- Mesero -->
+        <div class="info-box">
+            <h3>🧑‍🍽️ Mesero</h3>
+            <div class="info-row">
+                <span>Nombre</span>
+                <span th:text="${pedido.mesero.nombre + ' ' + pedido.mesero.apellido}"></span>
+            </div>
+            <div class="info-row">
+                <span>Salario</span>
+                <span th:text="'$' + #numbers.formatDecimal(pedido.mesero.salario, 1, 'COMMA', 0, 'POINT')"></span>
+            </div>
+            <div class="info-row">
+                <span>Hora ingreso</span>
+                <span th:text="${#temporals.format(pedido.mesero.horaIngreso, 'HH:mm')}"></span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Alimentos -->
+    <div class="alimentos-lista">
+        <h3>🍽️ Alimentos solicitados</h3>
+        <div>
+            <span class="alimento-tag"
+                  th:each="a : ${pedido.alimentosAdquiridos}"
+                  th:text="${a.nombre}">
+            </span>
+        </div>
+    </div>
+
+    <!-- Fecha y Total -->
+    <div class="resultado-grid">
+        <div class="info-box">
+            <h3>📅 Fecha y hora</h3>
+            <div class="info-row">
+                <span>Fecha</span>
+                <span th:text="${#temporals.format(pedido.fechaPedido, 'dd/MM/yyyy')}"></span>
+            </div>
+            <div class="info-row">
+                <span>Hora</span>
+                <span th:text="${#temporals.format(pedido.horaPedido, 'HH:mm')}"></span>
+            </div>
+        </div>
+        <div class="total-box">
+            <span>💰 Precio Total</span>
+            <span th:text="'$' + #numbers.formatDecimal(pedido.precioTotalPedido, 1, 'COMMA', 0, 'POINT')"></span>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
