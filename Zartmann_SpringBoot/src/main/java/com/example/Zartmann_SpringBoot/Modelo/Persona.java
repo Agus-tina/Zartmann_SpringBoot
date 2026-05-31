@@ -1,36 +1,34 @@
 package com.example.Zartmann_SpringBoot.Modelo;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.MappedSuperclass;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.annotations.ColumnDefault;
+import lombok.experimental.SuperBuilder;
 
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
 @Setter
-//@Audited
-
+@SuperBuilder
 @MappedSuperclass
-@Table(name = "Persona")
 public class Persona {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id_persona;
+    private Long id;
 
-    @Column(name = "nombre", nullable = false)
+    @Column(nullable = false)
     private String nombre;
-    @Column(name = "DNI", unique = true, nullable = false)
-    private int dni;
-    @Column(name = "telefono", nullable = false)
-    private int telefono;
-    @Column(name = "correo", nullable = false, unique = true)
-    private String correo;
-    @Column(name = "usuario",unique = true)
-    private String usuario;
-    @Column(name = "contraseña", nullable = false)
-    private String contraseña;
+
+    @Column(nullable = false)
+    private String apellido;
+
+    @Column(nullable = false)
+    private String dni;
 }

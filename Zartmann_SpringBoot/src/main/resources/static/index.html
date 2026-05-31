@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurante - Nuevo pedido</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<main class="page-shell">
+    <section class="panel">
+        <div class="page-heading">
+            <p class="eyebrow">Restaurante</p>
+            <h1>Crear pedido</h1>
+            <p>Datos del pedido</p>
+        </div>
+
+        <form id="pedidoForm" class="form-grid" novalidate>
+            <div class="field-group">
+                <h2>Cliente</h2>
+                <div class="two-columns">
+                    <label>
+                        DNI
+                        <input type="text" id="dni" inputmode="numeric" autocomplete="off" placeholder="" required>
+                        <small id="dniError"></small>
+                    </label>
+
+                    <label>
+                        Nombre y apellido
+                        <input type="text" id="apellido" autocomplete="off" placeholder="" required>
+                        <small id="apellidoError"></small>
+                    </label>
+                </div>
+            </div>
+
+            <div class="field-group">
+                <h2>Mesero</h2>
+                <label>
+                    Seleccionar mesero
+                    <select id="meseroId" required>
+                        <option value="">Cargando meseros...</option>
+                    </select>
+                    <small id="meseroError"></small>
+                </label>
+            </div>
+
+            <div class="field-group">
+                <div class="section-title-row">
+                    <h2>Alimentos</h2>
+                    <span id="contadorAlimentos">0 seleccionados</span>
+                </div>
+                <div id="alimentosLista" class="food-list"></div>
+                <small id="alimentosError"></small>
+            </div>
+
+            <div id="mensajeError" class="message error-message" hidden></div>
+
+            <button type="submit" class="primary-button">Crear pedido</button>
+        </form>
+    </section>
+</main>
+
+<script src="/js/app.js"></script>
+</body>
+</html>

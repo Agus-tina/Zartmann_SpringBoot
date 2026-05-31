@@ -10,7 +10,6 @@ import lombok.Setter;
 @NoArgsConstructor
 @Getter
 @Setter
-//@Audited
 
 @Entity
 @Table(name = "Ingrediente")

@@ -1,10 +1,22 @@
 package com.example.Zartmann_SpringBoot.Service;
 
-import com.example.Zartmann_SpringBoot.Modelo.*;
-import com.example.Zartmann_SpringBoot.Repository.*;
+import com.example.Zartmann_SpringBoot.Dto.AlimentoDto;
+import com.example.Zartmann_SpringBoot.Dto.ClientePedidoDto;
+import com.example.Zartmann_SpringBoot.Dto.CrearPedidoDto;
+import com.example.Zartmann_SpringBoot.Dto.MeseroDto;
+import com.example.Zartmann_SpringBoot.Dto.PedidoDetalleDto;
+import com.example.Zartmann_SpringBoot.Modelo.Alimento;
+import com.example.Zartmann_SpringBoot.Modelo.Cliente;
+import com.example.Zartmann_SpringBoot.Modelo.Mesero;
+import com.example.Zartmann_SpringBoot.Modelo.Pedido;
+import com.example.Zartmann_SpringBoot.Repositorio.AlimentoRepositorio;
+import com.example.Zartmann_SpringBoot.Repositorio.ClienteRepositorio;
+import com.example.Zartmann_SpringBoot.Repositorio.MeseroRepositorio;
+import com.example.Zartmann_SpringBoot.Repositorio.PedidoRepositorio;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -14,101 +26,102 @@ import java.util.List;
 @RequiredArgsConstructor
 public class RestauranteService {
 
-    private ClienteRepository clienteRepository;
-    private MeseroRepository   meseroRepository;
-    private AlimentoRepository alimentoRepository;
-    private PedidoRepository   pedidoRepository;
+    private final ClienteRepositorio clienteRepositorio;
+    private final MeseroRepositorio meseroRepositorio;
+    private final AlimentoRepositorio alimentoRepositorio;
+    private final PedidoRepositorio pedidoRepositorio;
 
-    // Carga datos iniciales de meseros y alimentos al arrancar
     @PostConstruct
-    public void cargarDatos() {
+    public void cargarDatosIniciales() {
+        if (meseroRepositorio.count() == 0) {
+            meseroRepositorio.save(Mesero.builder()
+                    .nombre("Carlos")
+                    .apellido("Torres")
+                    .dni("30648244")
+                    .salario(480000)
+                    .horaIngreso(LocalTime.of(8, 0))
+                    .build());
 
-        // Meseros
-        Mesero m1 = new Mesero();
-        m1.setNombre("Carlos");
-        m1.setApellido("Torres");
-        m1.setCedula("87654321");
-        m1.setTelefono("2614009988");
-        m1.setCorreo("carlos.torres@email.com");
-        m1.setSalario(85000.00);
-        m1.setHoraIngreso(LocalTime.of(9, 0));
-        m1.setHoraSalida(LocalTime.of(17, 0));
-        m1.setFechaVinculacion(LocalDate.of(2022, 3, 15));
-        meseroRepository.save(m1);
+            meseroRepositorio.save(Mesero.builder()
+                    .nombre("Laura")
+                    .apellido("Martinez")
+                    .dni("43685294")
+                    .salario(520000)
+                    .horaIngreso(LocalTime.of(14, 0))
+                    .build());
 
-        Mesero m2 = new Mesero();
-        m2.setNombre("Laura");
-        m2.setApellido("Martinez");
-        m2.setCedula("11223344");
-        m2.setTelefono("2614005566");
-        m2.setCorreo("laura.martinez@email.com");
-        m2.setSalario(90000.00);
-        m2.setHoraIngreso(LocalTime.of(14, 0));
-        m2.setHoraSalida(LocalTime.of(22, 0));
-        m2.setFechaVinculacion(LocalDate.of(2021, 7, 1));
-        meseroRepository.save(m2);
+            meseroRepositorio.save(Mesero.builder()
+                    .nombre("Javier")
+                    .apellido("Rojas")
+                    .dni("32917346")
+                    .salario(500000)
+                    .horaIngreso(LocalTime.of(18, 0))
+                    .build());
+        }
 
-        // Alimentos
-        Alimento a1 = new Alimento();
-        a1.setNombre("Milanesa con papas");
-        a1.setPrecio(3500.00);
-        alimentoRepository.save(a1);
-
-        Alimento a2 = new Alimento();
-        a2.setNombre("Ensalada mixta");
-        a2.setPrecio(1800.00);
-        alimentoRepository.save(a2);
-
-        Alimento a3 = new Alimento();
-        a3.setNombre("Gaseosa 500ml");
-        a3.setPrecio(900.00);
-        alimentoRepository.save(a3);
-
-        Alimento a4 = new Alimento();
-        a4.setNombre("Pasta al pesto");
-        a4.setPrecio(3200.00);
-        alimentoRepository.save(a4);
-
-        Alimento a5 = new Alimento();
-        a5.setNombre("Agua mineral");
-        a5.setPrecio(600.00);
-        alimentoRepository.save(a5);
+        if (alimentoRepositorio.count() == 0) {
+            alimentoRepositorio.save(new Alimento(null, "Milanesa con papas", 6200));
+            alimentoRepositorio.save(new Alimento(null, "Ravioles con salsa", 5900));
+            alimentoRepositorio.save(new Alimento(null, "Ensalada mixta", 2800));
+            alimentoRepositorio.save(new Alimento(null, "Empanadas", 3200));
+            alimentoRepositorio.save(new Alimento(null, "Gaseosa 500 ml", 1600));
+            alimentoRepositorio.save(new Alimento(null, "Agua mineral", 1200));
+            alimentoRepositorio.save(new Alimento(null, "Flan casero", 2300));
+            alimentoRepositorio.save(new Alimento(null, "Cafe", 1100));
+            alimentoRepositorio.save(new Alimento(null, "Hamburguesa completa", 5400));
+            alimentoRepositorio.save(new Alimento(null, "Pizza muzzarella", 4800));
+            alimentoRepositorio.save(new Alimento(null, "Lomo especial", 6800));
+            alimentoRepositorio.save(new Alimento(null, "Tarta de verdura", 3500));
+            alimentoRepositorio.save(new Alimento(null, "Helado", 2600));
+        }
     }
 
-    // Devuelve todos los meseros para el dropdown
-    public List<Mesero> obtenerMeseros() {
-        return meseroRepository.findAll();
+    public List<MeseroDto> obtenerMeseros() {
+        return meseroRepositorio.findAll()
+                .stream()
+                .map(mesero -> new MeseroDto(
+                        mesero.getId(),
+                        mesero.getNombre(),
+                        mesero.getApellido(),
+                        mesero.getSalario(),
+                        mesero.getHoraIngreso()))
+                .toList();
     }
 
-    // Devuelve todos los alimentos para los checkboxes
-    public List<Alimento> obtenerAlimentos() {
-        return alimentoRepository.findAll();
+    public List<AlimentoDto> obtenerAlimentos() {
+        return alimentoRepositorio.findAll()
+                .stream()
+                .map(alimento -> new AlimentoDto(
+                        alimento.getId(),
+                        alimento.getNombre(),
+                        alimento.getPrecio()))
+                .toList();
     }
 
-    // Guarda el pedido con los datos del formulario y lo devuelve
-    public Pedido guardarPedido(String nombre, String apellido, String cedula,
-                                String telefono, String correo,
-                                Long meseroId, List<Long> alimentoIds) {
+    @Transactional
+    public PedidoDetalleDto crearPedido(CrearPedidoDto crearPedidoDto) {
+        Mesero mesero = meseroRepositorio.findById(crearPedidoDto.getMeseroId())
+                .orElseThrow(() -> new IllegalArgumentException("No existe el mesero"));
 
-        // Crear y guardar el cliente con los datos del formulario
-        Cliente cliente = new Cliente();
-        cliente.setNombre(nombre);
-        cliente.setApellido(apellido);
-        cliente.setCedula(cedula);
-        cliente.setTelefono(telefono);
-        cliente.setCorreo(correo);
-        clienteRepository.save(cliente);
+        List<Alimento> alimentos = alimentoRepositorio.findAllById(crearPedidoDto.getAlimentosIds());
 
-        // Buscar mesero y alimentos seleccionados
-        Mesero mesero = meseroRepository.findById(meseroId).orElseThrow();
-        List<Alimento> alimentos = alimentoRepository.findAllById(alimentoIds);
+        if (alimentos.size() != crearPedidoDto.getAlimentosIds().size()) {
+            throw new IllegalArgumentException("Uno o mas alimentos no existen");
+        }
 
-        // Calcular precio total
+        ClientePedidoDto clienteDto = crearPedidoDto.getCliente();
+        Cliente cliente = Cliente.builder()
+                .nombre("Cliente")
+                .apellido(clienteDto.getApellido().trim())
+                .dni(clienteDto.getDni().trim())
+                .build();
+
+        clienteRepositorio.save(cliente);
+
         double total = alimentos.stream()
                 .mapToDouble(Alimento::getPrecio)
                 .sum();
 
-        // Crear y guardar el pedido
         Pedido pedido = new Pedido();
         pedido.setCliente(cliente);
         pedido.setMesero(mesero);
@@ -117,8 +130,36 @@ public class RestauranteService {
         pedido.setHoraPedido(LocalTime.now());
         pedido.setPrecioTotalPedido(total);
         pedido.setEstado(true);
-        pedidoRepository.save(pedido);
 
-        return pedido;
+        return convertirADetalle(pedidoRepositorio.save(pedido));
+    }
+
+    @Transactional(readOnly = true)
+    public PedidoDetalleDto obtenerDetallePedido(Long id) {
+        Pedido pedido = pedidoRepositorio.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("No existe el pedido"));
+
+        return convertirADetalle(pedido);
+    }
+
+    private PedidoDetalleDto convertirADetalle(Pedido pedido) {
+        Mesero mesero = pedido.getMesero();
+        Cliente cliente = pedido.getCliente();
+
+        return new PedidoDetalleDto(
+                pedido.getId(),
+                pedido.getFechaPedido(),
+                pedido.getPrecioTotalPedido(),
+                new MeseroDto(
+                        mesero.getId(),
+                        mesero.getNombre(),
+                        mesero.getApellido(),
+                        mesero.getSalario(),
+                        mesero.getHoraIngreso()),
+                new ClientePedidoDto(cliente.getDni(), cliente.getApellido()),
+                pedido.getAlimentosAdquiridos()
+                        .stream()
+                        .map(Alimento::getNombre)
+                        .toList());
     }
 }

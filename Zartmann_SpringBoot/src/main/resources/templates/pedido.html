@@ -217,8 +217,8 @@
                 <input type="text" id="apellido" name="apellido" placeholder="Ej: Gomez" required />
             </div>
             <div>
-                <label for="cedula">Cédula</label>
-                <input type="text" id="cedula" name="cedula" placeholder="Ej: 12345678" required />
+                <label for="dni">DNI</label>
+                <input type="text" id="dni" name="dni" placeholder="Ej: 12345678" required />
             </div>
             <div>
                 <label for="telefono">Teléfono</label>
@@ -279,8 +279,8 @@
                 <span th:text="${pedido.cliente.nombre + ' ' + pedido.cliente.apellido}"></span>
             </div>
             <div class="info-row">
-                <span>Cédula</span>
-                <span th:text="${pedido.cliente.cedula}"></span>
+                <span>DNI</span>
+                <span th:text="${pedido.cliente.dni}"></span>
             </div>
             <div class="info-row">
                 <span>Teléfono</span>

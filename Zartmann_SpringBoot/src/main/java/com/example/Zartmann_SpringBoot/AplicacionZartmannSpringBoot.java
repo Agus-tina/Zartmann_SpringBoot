@@ -4,10 +4,10 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class ZartmannSpringBootApplication {
+public class AplicacionZartmannSpringBoot {
 
 	public static void main(String[] args) {
-		SpringApplication.run(ZartmannSpringBootApplication.class, args);
+		SpringApplication.run(AplicacionZartmannSpringBoot.class, args);
 	}
 
 }

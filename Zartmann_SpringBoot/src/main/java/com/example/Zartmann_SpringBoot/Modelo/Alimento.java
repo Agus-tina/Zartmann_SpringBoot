@@ -14,6 +14,7 @@ import lombok.Setter;
 
 @Entity
 @Table(name = "Alimento")
+@Inheritance(strategy = InheritanceType.JOINED)
 public class Alimento {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

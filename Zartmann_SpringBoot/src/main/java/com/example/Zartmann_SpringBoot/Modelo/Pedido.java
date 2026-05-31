@@ -14,7 +14,6 @@ import java.util.List;
 @NoArgsConstructor
 @Getter
 @Setter
-//@Audited
 
 @Entity
 @Table(name = "Pedido")
@@ -30,6 +29,11 @@ public class Pedido {
     private Mesero mesero;
 
     @ManyToMany
+    @JoinTable(
+            name = "pedido_alimento",
+            joinColumns = @JoinColumn(name = "pedido_id"),
+            inverseJoinColumns = @JoinColumn(name = "alimento_id")
+    )
     private List<Alimento> alimentosAdquiridos;
 
     @Column(nullable = false)
